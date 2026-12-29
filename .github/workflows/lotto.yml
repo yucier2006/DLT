@@ -1,0 +1,73 @@
+name: DLT
+on:
+  schedule:
+    - cron: '17 14,17 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions: {}
+concurrency:
+  group: dlt-live
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    outputs:
+      publish: ${{ steps.model.outputs.changed == 'true' || github.event_name != 'schedule' }}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      LOKY_MAX_CPU_COUNT: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-web.txt
+      - name: Install numerical packages
+        run: python -m pip install -r requirements-web.txt
+      - name: Verify or update
+        id: model
+        shell: bash
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            python update.py --snapshot
+          else
+            python -m pip install 'torch==2.16.0+cpu' --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+            python update.py
+          fi
+      - name: Save verified history before publishing
+        if: steps.model.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add DLT_Auto/v222_results
+          git diff --cached --quiet || git commit -m 'Record verified draw and next frozen forecast'
+          git push origin HEAD:main
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.model.outputs.changed == 'true' || github.event_name != 'schedule'
+        with:
+          path: public
+  deploy:
+    needs: verify
+    if: needs.verify.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

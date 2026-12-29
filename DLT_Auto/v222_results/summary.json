@@ -1,0 +1,434 @@
+{
+  "runtime": "独立进程 / 单线程",
+  "platform": "Linux x86_64",
+  "worker_sha256": "5ec24e84606d4fa93b6731bfcb3e364e9c314f944c8715b9c9e283b3b971dc08",
+  "history_count": 2967,
+  "last_issue": "26149",
+  "last_date": "2026-12-28",
+  "test_start": "23098",
+  "test_end": "26145",
+  "models": [
+    "Bayes_all",
+    "Hot30",
+    "Cold30",
+    "Omission",
+    "Markov",
+    "Window30",
+    "Window50",
+    "Window100",
+    "Window200",
+    "Window500",
+    "Uniform",
+    "Logistic",
+    "HistGradientBoosting",
+    "LagMLP",
+    "RandomForest",
+    "XGBoost",
+    "LSTM",
+    "Transformer",
+    "WindowDynamic",
+    "WindowSelected",
+    "Ensemble"
+  ],
+  "notes": {
+    "front": {
+      "selected": {
+        "Logistic": 0,
+        "HistGradientBoosting": 0,
+        "LagMLP": 0,
+        "RandomForest": 0,
+        "XGBoost": 0,
+        "LSTM": 0,
+        "Transformer": 1,
+        "WindowSelected": 500
+      },
+      "last_weights": {
+        "Bayes_all": 0.0,
+        "Hot30": 0.0,
+        "Cold30": 0.0,
+        "Omission": 0.0,
+        "Markov": 0.0,
+        "Window30": 0.0,
+        "Window50": 0.0,
+        "Window100": 0.0,
+        "Window200": 0.2,
+        "Window500": 0.0,
+        "Uniform": 0.8,
+        "Logistic": 0.0,
+        "HistGradientBoosting": 0.0,
+        "LagMLP": 0.0,
+        "RandomForest": 0.0,
+        "XGBoost": 0.0,
+        "LSTM": 0.0,
+        "Transformer": 0.0,
+        "WindowDynamic": 0.0,
+        "WindowSelected": 0.0
+      },
+      "forward_weights": {
+        "Bayes_all": 0.0,
+        "Hot30": 0.0,
+        "Cold30": 0.0,
+        "Omission": 0.0,
+        "Markov": 0.0,
+        "Window30": 0.0,
+        "Window50": 0.0,
+        "Window100": 0.0,
+        "Window200": 0.2,
+        "Window500": 0.0,
+        "Logistic": 0.0,
+        "HistGradientBoosting": 0.0,
+        "LagMLP": 0.0,
+        "RandomForest": 0.0,
+        "XGBoost": 0.0,
+        "LSTM": 0.0,
+        "Transformer": 0.0,
+        "WindowDynamic": 0.0,
+        "WindowSelected": 0.0,
+        "Uniform": 0.8
+      },
+      "dynamic_window_counts": {
+        "500": 350,
+        "200": 69,
+        "50": 51,
+        "100": 18,
+        "30": 16
+      }
+    },
+    "back": {
+      "selected": {
+        "Logistic": 0,
+        "HistGradientBoosting": 0,
+        "LagMLP": 0,
+        "RandomForest": 0,
+        "XGBoost": 0,
+        "LSTM": 0,
+        "Transformer": 0,
+        "WindowSelected": 500
+      },
+      "last_weights": {
+        "Bayes_all": 0.0,
+        "Hot30": 0.0,
+        "Cold30": 0.0,
+        "Omission": 0.06383466441442903,
+        "Markov": 0.0,
+        "Window30": 0.0,
+        "Window50": 0.0,
+        "Window100": 0.01710472640120138,
+        "Window200": 0.006813363472623814,
+        "Window500": 0.0,
+        "Uniform": 0.8,
+        "Logistic": 0.027827008551700984,
+        "HistGradientBoosting": 0.014795181419294035,
+        "LagMLP": 0.0511666314846934,
+        "RandomForest": 0.006162303196102944,
+        "XGBoost": 0.012296121059954425,
+        "LSTM": 0.0,
+        "Transformer": 0.0,
+        "WindowDynamic": 0.0,
+        "WindowSelected": 0.0
+      },
+      "forward_weights": {
+        "Bayes_all": 0.0,
+        "Hot30": 0.0,
+        "Cold30": 0.0,
+        "Omission": 0.05466763316965625,
+        "Markov": 0.0,
+        "Window30": 0.008280079241039462,
+        "Window50": 0.0,
+        "Window100": 0.018361557114602217,
+        "Window200": 0.00884933468742938,
+        "Window500": 0.0,
+        "Logistic": 0.032261184419309585,
+        "HistGradientBoosting": 0.018338180138031873,
+        "LagMLP": 0.041641700385934614,
+        "RandomForest": 0.00922568402899605,
+        "XGBoost": 0.008374646815000582,
+        "LSTM": 0.0,
+        "Transformer": 0.0,
+        "WindowDynamic": 0.0,
+        "WindowSelected": 0.0,
+        "Uniform": 0.8
+      },
+      "dynamic_window_counts": {
+        "500": 202,
+        "100": 133,
+        "30": 85,
+        "200": 49,
+        "50": 35
+      }
+    }
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "threadpoolctl": "3.6.0",
+    "xgboost": "3.4.1",
+    "torch": "2.16.0+cpu",
+    "python": "3.12.16"
+  },
+  "engine_sha256": "1598f0b896424de22e5debbd76a768b140b321dc15753e6dd8cffa1d2a40b3fd",
+  "history_sha256": "337c234df30d82b41519b87725841d5cc0165c5378d26045b1411dacb050bbbc",
+  "convergence_warnings": 18,
+  "warnings": [
+    "Stochastic Optimizer: Maximum iterations (50) reached and the optimization hasn't converged yet."
+  ],
+  "status": "交叉核验至 26149 期，新增 1 期。江苏体彩 26149 · 历史 CSV 26149 · 历史 JSON 26148 · 500 26148 · 500 26149",
+  "freeze_status": "26150 已独立冻结 21 项概率。",
+  "logged": {
+    "V2.1": [
+      "26146"
+    ],
+    "V2.2": [
+      "26147"
+    ],
+    "V2.2.1": [
+      "26147",
+      "26148"
+    ],
+    "V2.2.2": [
+      "26149",
+      "26150"
+    ]
+  },
+  "generated_at": "2026-12-29T13:39:29.553702+08:00",
+  "last_numbers": [
+    1,
+    15,
+    18,
+    23,
+    33,
+    6,
+    7
+  ],
+  "upcoming": "26150",
+  "next_day": "2026-12-30",
+  "picks": [
+    [
+      [
+        3,
+        10,
+        13,
+        14,
+        26
+      ],
+      [
+        1,
+        8
+      ]
+    ],
+    [
+      [
+        2,
+        9,
+        12,
+        18,
+        29
+      ],
+      [
+        1,
+        11
+      ]
+    ],
+    [
+      [
+        4,
+        5,
+        6,
+        21,
+        28
+      ],
+      [
+        10,
+        11
+      ]
+    ],
+    [
+      [
+        8,
+        11,
+        15,
+        25,
+        33
+      ],
+      [
+        3,
+        10
+      ]
+    ],
+    [
+      [
+        1,
+        22,
+        23,
+        27,
+        32
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    [
+      [
+        16,
+        17,
+        19,
+        24,
+        35
+      ],
+      [
+        2,
+        8
+      ]
+    ]
+  ],
+  "frozen_time": "2026-12-29T13:39:29.408351+08:00",
+  "frozen_python": "3.12.16",
+  "awards": [
+    {
+      "issue": "26149",
+      "date": "2026-12-28",
+      "draw": [
+        1,
+        15,
+        18,
+        23,
+        33,
+        6,
+        7
+      ],
+      "source": "https://www.js-lottery.com/cms/post-148481.html",
+      "rows": [
+        {
+          "group": 1,
+          "front": [
+            3,
+            10,
+            13,
+            26,
+            29
+          ],
+          "back": [
+            7,
+            8
+          ],
+          "f": [],
+          "b": [
+            7
+          ],
+          "level": 0,
+          "amount": 0
+        },
+        {
+          "group": 2,
+          "front": [
+            2,
+            9,
+            12,
+            14,
+            18
+          ],
+          "back": [
+            6,
+            8
+          ],
+          "f": [
+            18
+          ],
+          "b": [
+            6
+          ],
+          "level": 0,
+          "amount": 0
+        },
+        {
+          "group": 3,
+          "front": [
+            5,
+            6,
+            11,
+            21,
+            28
+          ],
+          "back": [
+            6,
+            11
+          ],
+          "f": [],
+          "b": [
+            6
+          ],
+          "level": 0,
+          "amount": 0
+        },
+        {
+          "group": 4,
+          "front": [
+            1,
+            4,
+            8,
+            25,
+            32
+          ],
+          "back": [
+            3,
+            11
+          ],
+          "f": [
+            1
+          ],
+          "b": [],
+          "level": 0,
+          "amount": 0
+        },
+        {
+          "group": 5,
+          "front": [
+            15,
+            22,
+            23,
+            27,
+            33
+          ],
+          "back": [
+            1,
+            3
+          ],
+          "f": [
+            15,
+            23,
+            33
+          ],
+          "b": [],
+          "level": 7,
+          "amount": 5
+        },
+        {
+          "group": 6,
+          "front": [
+            16,
+            17,
+            19,
+            24,
+            35
+          ],
+          "back": [
+            1,
+            7
+          ],
+          "f": [],
+          "b": [
+            7
+          ],
+          "level": 0,
+          "amount": 0
+        }
+      ],
+      "total": 5,
+      "count": 1,
+      "locked_at": "2026-12-27T11:11:41.848024+08:00"
+    }
+  ]
+}

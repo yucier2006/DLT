@@ -1,0 +1,15 @@
+{
+  "through": "26149",
+  "issues": [
+    "26149"
+  ],
+  "at": "2026-12-29T13:37:34.033602+08:00",
+  "previous": "e3e9c34eee58a00aafac1c3a3ebce709294598c80583b01fedc08e47d25fbd40",
+  "sources": {
+    "26149": [
+      "https://api.js-lottery.com/wfzq/dlt/data",
+      "https://raw.githubusercontent.com/ashin005/chinese-lottery-open-data/main/data/dlt-history.csv",
+      "https://open.500.com/iframe/kaijiang/dlt.php?expect=26149"
+    ]
+  }
+}
