@@ -37,5 +37,16 @@ if __name__=='__main__':
         changed=refresh()
     subprocess.run([sys.executable,'check.py'],cwd=app,check=True)
     subprocess.run([sys.executable,'build.py'],cwd=root,check=True)
+    # V2.3 writes only the independent comparison directory and Pages files.
+    try:
+        import shadow23
+        changed=shadow23.run(root) or changed
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        print('::warning::V2.3 暂停。本次仅保留正式版。请检查运行日志。')
+        index=root/'public/index.html'
+        note='<p>V2.3 对照验证暂停，请查看 Actions 日志。</p>'
+        s.atomic_text(index,index.read_text().replace('<div class="columns">',note+'<div class="columns">',1))
     if 'GITHUB_OUTPUT' in os.environ:
         with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('changed='+str(changed).lower(),file=f)
