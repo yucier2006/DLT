@@ -63,7 +63,7 @@ page=f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <title>大乐透研究室 · 第 {issue} 期</title><style>{css}</style></head><body>
 <header><nav><a class="brand" href="#top"><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#063f42"/><circle cx="11" cy="11" r="4" fill="#9ef0dc"/><circle cx="21" cy="11" r="4" fill="white"/><circle cx="11" cy="21" r="4" fill="white"/><circle cx="21" cy="21" r="4" fill="#ffc95c"/></svg>大乐透研究室</a><a href="#past">历史</a><a href="#research">分析</a><a href="#full">完整报告</a></nav></header>
-<main id="top"><div class="intro"><span>超级大乐透　/　开奖跟踪</span><span>V2.2.3</span></div>
+<main id="top"><div class="intro"><span>开奖跟踪 · V2.2.3</span><!-- jump --></div>
 <div class="columns"><div><section class="hero"><div class="cap"><h1>第 {issue} 期</h1><a href="{source(latest)}">官方公告 ↗</a></div>
 <p>{m['last_date']}　·　{m['history_count']:,} 期历史</p>{balls(last[:5],last[5:])}
 <div class="banner">{headline(latest)}</div></section>
@@ -72,6 +72,7 @@ page=f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <p class="foot">每组按基本投注 1 倍模拟，未计追加、派奖或税费。实际兑奖请核对彩票。</p></section></div>
 <div><section class="next"><h2>下一期 · 六组参考</h2>{pending}<p id="deadline" hidden>已过暂定开奖时间，请先核对官方公告，等待下一次更新。</p></section>
 <section><h2>累计模拟结果</h2><p>{len(awards)} 期已核对　·　累计 {num} 组中奖</p><div class="metrics">{cost}</div><p class="foot">仅统计有提前锁定记录的六组，按每组 2 元计算。没有记录实际购票。</p></section></div></div>
+<!-- comparison -->
 <section id="research"><div class="cap"><h2>集成模型表现</h2><a href="#full">查看 21 项评分 ↓</a></div><div class="metrics">{measures}</div>
 <p>已核对 {len(sc)} 期冻结预测。Brier 越低，概率误差越小。相对基准为正表示当期误差较低。历史回测尚未证实稳定优势。</p></section>
 <section id="past"><h2>历史核奖</h2>{old}</section>
@@ -87,3 +88,10 @@ if(Date.now()>=Date.parse('{m["next_day"]}T21:30:00+08:00'))document.querySelect
 (public/'index.html').write_text(page)
 (public/'.nojekyll').touch()
 (public/'status.json').write_text(json.dumps(dict(through=issue,upcoming=up if nextgroups else None,updated=m['generated_at'],picks=m['picks'])))
+
+# Old bookmarks take the reader straight to the comparison in the main dashboard.
+(public/'v23.html').write_text("""<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="0;url=./#paired23">
+<title>双版本对比 · 大乐透研究室</title></head>
+<body><a href="./#paired23">查看大乐透研究室的双版本对比</a></body></html>""")

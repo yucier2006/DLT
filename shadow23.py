@@ -136,32 +136,44 @@ def render(data,public):
     n=data['n']
     state='首批 30 期已完成' if data['complete'] else ('已锁定第 '+data['pending']+' 期' if data['pending'] else '等待下一次有效锁定')
     title=f'双版本验证　{n} / 30　·　{state}'
-    stats=''.join(f"<tr><td>{m}</td><td>{r['n']}</td><td>{r['brier']:.8f}</td><td>{r['skill_pct']:+.5f}%</td><td>{r['vs_old_pp']:+.5f}</td></tr>" for m,r in data['stats'].items())
-    rows=''.join(f"<tr><td>{r['issue']}</td><td>{r['brier']['V2.2.3']:.8f}</td><td>{r['brier']['V2.3']:.8f}</td><td>{html.escape(r['locked_at'][:16])}</td></tr>" for r in reversed(data['rows']))
+    models={'Uniform':'均匀基准','PseudoBMA':'动态加权'}
+    stats=''.join(f"<tr><th scope='row'>{models.get(m,m)}</th><td>{r['n']}</td><td>{r['brier']:.8f}</td><td>{r['skill_pct']:+.5f}%</td><td>{r['vs_old_pp']:+.5f}</td></tr>" for m,r in data['stats'].items())
+    rows=''.join(f"<tr><th scope='row'>{r['issue']}</th><td>{r['brier']['V2.2.3']:.8f}</td><td>{r['brier']['V2.3']:.8f}</td><td>{html.escape(r['locked_at'][:16].replace('T',' '))}</td></tr>" for r in reversed(data['rows']))
     note='两版都在开奖前锁定，开奖并核验后才计分。'
     if data['complete']:
         gap=data['stats']['V2.3']['vs_old_pp']
         note=('V2.3 平均得分更好' if gap>1e-10 else 'V2.2.3 平均得分更好' if gap< -1e-10 else '两版平均得分持平')+'。30 期仅作初步比较，不自动升级。'
-    page=f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大乐透双版本验证</title>
-<style>body{{font:16px/1.7 -apple-system,sans-serif;color:#133e40;margin:0;background:#eff5f4}}main{{max-width:830px;margin:24px auto;padding:20px;background:white;border-radius:20px}}h1{{font-size:24px}}h2{{font-size:19px}}progress{{accent-color:#097969;width:100%}}div{{overflow:auto}}table{{border-collapse:collapse;width:100%;font:14px/1.6 monospace;text-align:right;white-space:nowrap}}td,th{{padding:9px;border-bottom:1px solid #d8e8e6}}th{{background:#e7f5ef}}small,a{{color:#126856}}</style>
-<main><a href="./">← 返回大乐透研究室</a><h1>V2.2.3 与 V2.3 的首批 30 期</h1><b>{title}</b><progress value="{n}" max="30"></progress>
-<p>{note} 截至第 {data['through']} 期，V2.3 得分较好 {data['better']} 期，持平 {data['tied']} 期，较差 {data['worse']} 期。</p>
-<h2>同期开奖的平均表现</h2><div><table><tr><th>方法</th><th>期数</th><th>Brier ↓</th><th>相对均匀 ↑</th><th>较原版 ↑（百分点）</th></tr>{stats}</table></div>
-<p>V2.2.3 取原集成，V2.3 以过去 100 期分别校准前区和后区概率。Uniform 为均匀基准。另列的树模型和动态加权只作探索，缺项时只在各自的有效期比较。</p>
-<h2>逐期评分</h2><div><table><tr><th>期号</th><th>V2.2.3</th><th>V2.3</th><th>V2.3 锁定时间（北京）</th></tr>{rows}</table></div>
-<p>每期取 47 个号码边际概率与实开标记的均方差。越小越好。两版均须在北京时间开奖日 19 点前锁定。漏期不追补，首批 30 期结果固定保留。均匀基准得分为 0.12664640。</p>
-<small>概率评分不代表中奖收益。正式版六组号码不变。<a href="v23.json">查看核验数据</a></small></main></html>"""
-    s.atomic_text(public/'v23.html',page)
-    s.atomic_text(public/'v23.json',l.enc(data))
+    if n:
+        body=f"""
+<div class="metrics">
+<div><small>V2.3 较好</small><strong>{data['better']} 期</strong></div>
+<div><small>两版持平</small><strong>{data['tied']} 期</strong></div>
+<div><small>V2.2.3 较好</small><strong>{data['worse']} 期</strong></div>
+</div>
+<h3>平均表现</h3>
+<div class="scores" tabindex="0"><table aria-label="模型平均表现"><thead><tr><th>模型</th><th>期数</th><th>Brier ↓</th><th>相对均匀 ↑</th><th>较原版 ↑（百分点）</th></tr></thead><tbody>{stats}</tbody></table></div>
+<details><summary>逐期评分 · 共 {n} 期</summary>
+<div class="scores" tabindex="0"><table aria-label="逐期评分"><thead><tr><th>期号</th><th>V2.2.3</th><th>V2.3</th><th>V2.3 锁定时间（北京）</th></tr></thead><tbody>{rows}</tbody></table></div></details>"""
+    else:
+        body='<p class="waiting">等待首期核验。这里将显示两版平均表现和逐期评分。</p>'
+    block=f"""<section id="paired23" aria-labelledby="compare-title">
+<div class="cap"><h2 id="compare-title">双版本对比</h2><a href="#top">返回顶部 ↑</a></div>
+<div class="cap track-head"><b>V2.2.3 与 V2.3</b><strong>{n} / 30 期</strong></div>
+<progress aria-label="已核验期数" max="30" value="{n}"></progress>
+<p><b>{state}</b>　{note}</p>{body}
+<details><summary>评分方法与核验数据</summary>
+<p>V2.2.3 使用原集成模型。V2.3 根据过去 100 期分别校准前区和后区概率。每期对 47 个号码计算预测概率与实际出现标记的均方差（Brier），越小越好。均匀基准为 0.12664640。相对得分越高越好。树模型和动态加权仅作辅助观察，按各自可用的相同期次比较。</p>
+<p>两版均须在北京时间开奖日 19 点前锁定。缺少预先记录的期次跳过，保留首批 30 期结果。评分不代表中奖收益。</p>
+<a href="v23.json">查看核验数据（JSON）</a></details></section>"""
     index=public/'index.html'
-    block=f'<section id="paired23"><a href="v23.html"><b>{title}　查看对照报告 ↗</b></a></section>'
     original=index.read_text()
-    require('<div class="columns">' in original,'首页模板变化')
-    if 'id="paired23"' not in original:
-        s.atomic_text(index,original.replace('<div class="columns">',block+'<div class="columns">',1))
+    require('<!-- comparison -->' in original,'首页模板变化')
+    entry=f'<a class="compare-jump" href="#paired23">双版本对比　{n}/30 期 ↓</a>'
+    s.atomic_text(public/'v23.json',l.enc(data))
+    s.atomic_text(index,original.replace('<!-- comparison -->',block,1).replace('<!-- jump -->',entry,1))
     if os.getenv('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
-            print('### '+title+'\n\n'+note+'\n\n[查看报告](https://yucier2006.github.io/DLT/v23.html)',file=f)
+            print('### '+title+'\n\n'+note+'\n\n[查看报告](https://yucier2006.github.io/DLT/#paired23)',file=f)
 
 def run(root):
     out=s.OUT
