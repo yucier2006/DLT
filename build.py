@@ -63,14 +63,14 @@ page=f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <title>大乐透研究室 · 第 {issue} 期</title><style>{css}</style></head><body>
 <header><nav><a class="brand" href="#top"><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#063f42"/><circle cx="11" cy="11" r="4" fill="#9ef0dc"/><circle cx="21" cy="11" r="4" fill="white"/><circle cx="11" cy="21" r="4" fill="white"/><circle cx="21" cy="21" r="4" fill="#ffc95c"/></svg>大乐透研究室</a><a href="#past">历史</a><a href="#research">分析</a><a href="#full">完整报告</a></nav></header>
-<main id="top"><div class="intro"><span>开奖跟踪 · V2.2.3</span><!-- jump --></div>
+<main id="top"><!-- jump -->
 <div class="columns"><div><section class="hero"><div class="cap"><h1>第 {issue} 期</h1><a href="{source(latest)}">官方公告 ↗</a></div>
 <p>{m['last_date']}　·　{m['history_count']:,} 期历史</p>{balls(last[:5],last[5:])}
 <div class="banner">{headline(latest)}</div></section>
 <section><div class="cap"><h2>本期对照</h2><small>深色为命中号码</small></div>
 {details(latest) if latest else '<p>仅记录实开，不补做预测。</p>'}
 <p class="foot">每组按基本投注 1 倍模拟，未计追加、派奖或税费。实际兑奖请核对彩票。</p></section></div>
-<div><section class="next"><h2>下一期 · 六组参考</h2>{pending}<p id="deadline" hidden>已过暂定开奖时间，请先核对官方公告，等待下一次更新。</p></section>
+<div><section class="next"><h2>下一期 · 六组参考 <small>V2.2.3</small></h2>{pending}<p id="deadline" hidden>已过暂定开奖时间，请先核对官方公告，等待下一次更新。</p></section>
 <section><h2>累计模拟结果</h2><p>{len(awards)} 期已核对　·　累计 {num} 组中奖</p><div class="metrics">{cost}</div><p class="foot">仅统计有提前锁定记录的六组，按每组 2 元计算。没有记录实际购票。</p></section></div></div>
 <!-- comparison -->
 <section id="research"><div class="cap"><h2>集成模型表现</h2><a href="#full">查看 21 项评分 ↓</a></div><div class="metrics">{measures}</div>

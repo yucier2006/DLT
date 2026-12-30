@@ -155,12 +155,12 @@ def render(data,public):
 <details><summary>逐期评分 · 共 {n} 期</summary>
 <div class="scores" tabindex="0"><table aria-label="逐期评分"><thead><tr><th>期号</th><th>V2.2.3</th><th>V2.3</th><th>V2.3 锁定时间（北京）</th></tr></thead><tbody>{rows}</tbody></table></div></details>"""
     else:
-        body='<p class="waiting">等待首期核验。这里将显示两版平均表现和逐期评分。</p>'
+        body='<p class="waiting">等待首期核验。这里将显示平均表现和逐期评分。</p>'
     block=f"""<section id="paired23" aria-labelledby="compare-title">
-<div class="cap"><h2 id="compare-title">双版本对比</h2><a href="#top">返回顶部 ↑</a></div>
+<div class="cap"><h2 id="compare-title">V2.3 双版本对比</h2><a href="#top">返回顶部 ↑</a></div>
 <div class="cap track-head"><b>V2.2.3 与 V2.3</b><strong>{n} / 30 期</strong></div>
 <progress aria-label="已核验期数" max="30" value="{n}"></progress>
-<p><b>{state}</b>　{note}</p>{body}
+<p><b>{state}</b>　{note}</p><p>V2.3 验证每个号码的预测概率。六组参考号码仍由 V2.2.3 提供。</p>{body}
 <details><summary>评分方法与核验数据</summary>
 <p>V2.2.3 使用原集成模型。V2.3 根据过去 100 期分别校准前区和后区概率。每期对 47 个号码计算预测概率与实际出现标记的均方差（Brier），越小越好。均匀基准为 0.12664640。相对得分越高越好。树模型和动态加权仅作辅助观察，按各自可用的相同期次比较。</p>
 <p>两版均须在北京时间开奖日 19 点前锁定。缺少预先记录的期次跳过，保留首批 30 期结果。评分不代表中奖收益。</p>
@@ -168,7 +168,10 @@ def render(data,public):
     index=public/'index.html'
     original=index.read_text()
     require('<!-- comparison -->' in original,'首页模板变化')
-    entry=f'<a class="compare-jump" href="#paired23">双版本对比　{n}/30 期 ↓</a>'
+    entry=f"""<a class="compare-jump" href="#paired23">
+<span class="v23-name">V2.3 对比 <span>{n}/30 期</span></span>
+<span class="v23-link">查看详情 ↓</span>
+<span class="v23-state">{state} · 与 V2.2.3 同期验证</span></a>"""
     s.atomic_text(public/'v23.json',l.enc(data))
     s.atomic_text(index,original.replace('<!-- comparison -->',block,1).replace('<!-- jump -->',entry,1))
     if os.getenv('GITHUB_STEP_SUMMARY'):
