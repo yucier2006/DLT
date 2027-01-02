@@ -64,6 +64,10 @@ page=f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <title>大乐透研究室 · 第 {issue} 期</title><style>{css}</style></head><body>
 <header><nav><a class="brand" href="#top"><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#063f42"/><circle cx="11" cy="11" r="4" fill="#9ef0dc"/><circle cx="21" cy="11" r="4" fill="white"/><circle cx="11" cy="21" r="4" fill="white"/><circle cx="21" cy="21" r="4" fill="#ffc95c"/></svg>大乐透研究室</a><a href="#past">历史</a><a href="#research">分析</a><a href="#full">完整报告</a></nav></header>
 <main id="top"><!-- jump -->
+<a class="yi-entry" href="yijing.html" aria-label="易经打卦，打开工具与使用说明">
+<span class="yi-coin" aria-hidden="true"></span>
+<span><strong>易经打卦</strong><small>三枚硬币 · 白话解卦 · 使用说明</small></span>
+<span class="yi-open">打开 →</span></a>
 <div class="columns"><div><section class="hero"><div class="cap"><h1>第 {issue} 期</h1><a href="{source(latest)}">官方公告 ↗</a></div>
 <p>{m['last_date']}　·　{m['history_count']:,} 期历史</p>{balls(last[:5],last[5:])}
 <div class="banner">{headline(latest)}</div></section>
@@ -86,6 +90,7 @@ document.querySelectorAll('a[href="#full"]').forEach(a=>a.onclick=()=>more.open=
 if(Date.now()>=Date.parse('{m["next_day"]}T21:30:00+08:00'))document.querySelector('#deadline').hidden=false;
 </script></body></html>'''
 (public/'index.html').write_text(page)
+(public/'yijing.html').write_bytes((root/'yijing.html').read_bytes())
 (public/'.nojekyll').touch()
 (public/'status.json').write_text(json.dumps(dict(through=issue,upcoming=up if nextgroups else None,updated=m['generated_at'],picks=m['picks'])))
 
